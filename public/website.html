@@ -1,0 +1,2321 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Aethelgard Institute of Technology & Arts | The Vanguard of Higher
+      Learning
+    </title>
+    code Code
+    <!-- SEO & Metadata -->
+    <meta
+      name="description"
+      content="Aethelgard Institute (AITA) - A world-class educational institution dedicated to architectural excellence in technology, arts, and human leadership."
+    />
+    <meta
+      name="keywords"
+      content="University, Technology, Arts, Research, Ivy League, Higher Education, Innovation"
+    />
+    <link rel="canonical" href="https://aethelgard.edu" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* --- DESIGN SYSTEM: VARIABLES --- */
+      :root {
+        /* Light Theme Tokens */
+        --primary: #0a0a0b;
+        --primary-rgb: 10, 10, 11;
+        --secondary: #2d5bff;
+        --secondary-rgb: 45, 91, 255;
+        --accent: #ff4d00;
+        --bg-body: #f9f9f8;
+        --bg-card: #ffffff;
+        --text-main: #1a1a1c;
+        --text-muted: #64748b;
+        --border: rgba(10, 10, 11, 0.08);
+        --glass: rgba(255, 255, 255, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.4);
+
+        /* Status Colors */
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+
+        /* Spacing & Layout */
+        --space-unit: 8px;
+        --container-max: 1440px;
+        --radius-sm: 4px;
+        --radius-md: 12px;
+        --radius-lg: 32px;
+        --radius-xl: 60px;
+
+        /* Animations */
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --transition: 0.6s var(--ease-out-expo);
+        --transition-fast: 0.3s var(--ease-out-expo);
+
+        /* Shadows */
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03);
+        --shadow-md: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 40px 80px -20px rgba(0, 0, 0, 0.12);
+      }
+
+      [data-theme="dark"] {
+        --primary: #f9f9f8;
+        --primary-rgb: 249, 249, 248;
+        --secondary: #5c83ff;
+        --secondary-rgb: 92, 131, 255;
+        --bg-body: #050505;
+        --bg-card: #0f0f11;
+        --text-main: #f1f1f1;
+        --text-muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.1);
+        --glass: rgba(15, 15, 17, 0.8);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --shadow-lg: 0 40px 80px -20px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- GLOBAL RESET --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-body);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 10px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        overflow-x: hidden;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color var(--transition);
+      }
+
+      /* --- TYPOGRAPHY --- */
+      h1,
+      h2,
+      h3,
+      h4,
+      .serif {
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .text-display {
+        font-size: clamp(3.5rem, 10vw, 7.5rem);
+      }
+      .text-h2 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+      }
+      .text-h3 {
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+      }
+      .text-caps {
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .text-mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+      }
+      p {
+        max-width: 65ch;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      .section {
+        padding: 120px 0;
+        position: relative;
+      }
+      .grid {
+        display: grid;
+        gap: 32px;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+      }
+      .justify-between {
+        justify-content: space-between;
+      }
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1s var(--ease-out-expo);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- CUSTOM CURSOR --- */
+      #cursor {
+        width: 12px;
+        height: 12px;
+        background: var(--secondary);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s;
+        display: none;
+      }
+      @media (min-width: 1024px) {
+        #cursor {
+          display: block;
+        }
+      }
+
+      /* --- LOADER --- */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--primary);
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1);
+      }
+      .loader-content {
+        overflow: hidden;
+      }
+      .loader-text {
+        color: var(--bg-body);
+        font-family: "Instrument Serif", serif;
+        font-size: 3rem;
+        transform: translateY(100%);
+        transition: transform 0.8s var(--ease-out-expo);
+      }
+      .loader-bar {
+        width: 200px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        margin-top: 20px;
+        position: relative;
+      }
+      .loader-progress {
+        position: absolute;
+        height: 100%;
+        width: 0;
+        background: var(--secondary);
+        transition: width 0.5s ease;
+      }
+
+      /* --- ANNOUNCEMENT --- */
+      .announcement {
+        background: var(--primary);
+        color: var(--bg-body);
+        padding: 12px 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: 0.05em;
+        position: relative;
+        z-index: 1001;
+      }
+
+      /* --- NAVIGATION --- */
+      nav {
+        position: sticky;
+        top: 0;
+        height: 90px;
+        z-index: 1000;
+        transition: all var(--transition-fast);
+      }
+      nav.scrolled {
+        height: 70px;
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: "Instrument Serif", serif;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--primary);
+      }
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--secondary);
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 1rem;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-item {
+        position: relative;
+      }
+      .nav-link {
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 0.7;
+        transition: opacity 0.3s;
+        padding: 10px 0;
+      }
+      .nav-link:hover {
+        opacity: 1;
+      }
+
+      /* Mega Menu */
+      .mega-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        width: 800px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        padding: 40px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s var(--ease-out-expo);
+      }
+      .nav-item:hover .mega-menu {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+      .mega-title {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+      }
+      .mega-list {
+        list-style: none;
+      }
+      .mega-list li {
+        margin-bottom: 12px;
+      }
+      .mega-list a {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: color 0.3s;
+      }
+      .mega-list a:hover {
+        color: var(--secondary);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .btn-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: transparent;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: all 0.3s;
+      }
+      .btn-icon:hover {
+        background: var(--primary);
+        color: var(--bg-body);
+      }
+
+      /* --- BUTTONS --- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 32px;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: none;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--bg-body);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+        opacity: 0.9;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--primary);
+      }
+      .btn-outline:hover {
+        background: var(--primary);
+        color: var(--bg-body);
+        border-color: var(--primary);
+      }
+
+      /* Ripple Effect */
+      .ripple {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple-anim 0.6s linear;
+        pointer-events: none;
+      }
+      @keyframes ripple-anim {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 90px;
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 60px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        background: rgba(45, 91, 255, 0.1);
+        color: var(--secondary);
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        margin-bottom: 24px;
+      }
+
+      .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+      }
+      .slide.active {
+        opacity: 1;
+      }
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .slide-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+      }
+
+      .floating-stats {
+        position: absolute;
+        bottom: 40px;
+        left: -40px;
+        background: var(--bg-card);
+        padding: 30px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        z-index: 10;
+        display: flex;
+        gap: 40px;
+        border: 1px solid var(--border);
+      }
+      .stat-item h4 {
+        font-size: 2rem;
+        color: var(--secondary);
+        margin-bottom: 5px;
+      }
+      .stat-item p {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+
+      /* --- QUICK LINKS --- */
+      .quick-links {
+        margin-top: -80px;
+        position: relative;
+        z-index: 20;
+      }
+      .ql-grid {
+        grid-template-columns: repeat(4, 1fr);
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+      .ql-item {
+        padding: 40px;
+        text-align: center;
+        border-right: 1px solid var(--border);
+        transition: all 0.4s var(--ease-out-expo);
+        text-decoration: none;
+      }
+      .ql-item:last-child {
+        border-right: none;
+      }
+      .ql-item i {
+        font-size: 2rem;
+        color: var(--secondary);
+        margin-bottom: 20px;
+        transition: transform 0.4s var(--ease-out-expo);
+      }
+      .ql-item h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+      .ql-item p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .ql-item:hover {
+        background: var(--secondary);
+      }
+      .ql-item:hover i,
+      .ql-item:hover h3,
+      .ql-item:hover p {
+        color: white;
+        transform: translateY(-5px);
+      }
+
+      /* --- ABOUT & LEADERSHIP --- */
+      .message-card {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .message-img {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        height: 500px;
+        position: relative;
+      }
+      .message-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .message-quote {
+        font-size: 1.8rem;
+        font-family: "Instrument Serif", serif;
+        line-height: 1.3;
+        color: var(--primary);
+        position: relative;
+        padding-left: 40px;
+      }
+      .message-quote::before {
+        content: '"';
+        position: absolute;
+        left: 0;
+        top: -10px;
+        font-size: 5rem;
+        color: var(--secondary);
+        opacity: 0.2;
+      }
+
+      .admin-grid {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 60px;
+      }
+      .admin-card {
+        text-align: center;
+        padding: 30px;
+      }
+      .admin-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        object-fit: cover;
+        border: 4px solid var(--bg-body);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* --- ACADEMICS: DEPARTMENTS & COURSES --- */
+      .dept-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 50px;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 12px 28px;
+        border-radius: 100px;
+        border: 1px solid var(--border);
+        background: transparent;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .tab-btn.active {
+        background: var(--secondary);
+        color: white;
+        border-color: var(--secondary);
+      }
+
+      .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .course-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: all 0.4s var(--ease-out-expo);
+      }
+      .course-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+      }
+      .course-img {
+        height: 220px;
+        overflow: hidden;
+        position: relative;
+      }
+      .course-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s;
+      }
+      .course-card:hover .course-img img {
+        transform: scale(1.1);
+      }
+      .course-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--secondary);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+      .course-content {
+        padding: 30px;
+      }
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* --- ADMISSIONS & FEES --- */
+      .admission-stepper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 60px;
+      }
+      .step-card {
+        position: relative;
+        padding: 40px;
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+      }
+      .step-num {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .fee-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 40px;
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      .fee-table th {
+        background: var(--primary);
+        color: white;
+        text-align: left;
+        padding: 20px;
+      }
+      .fee-table td {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      /* --- FACULTY --- */
+      .faculty-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .faculty-item {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        height: 400px;
+      }
+      .faculty-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .faculty-info {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 30px;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .faculty-item:hover .faculty-info {
+        opacity: 1;
+      }
+
+      /* --- PLACEMENT: RECRUITER MARQUEE --- */
+      .marquee {
+        overflow: hidden;
+        padding: 60px 0;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 80px;
+        width: max-content;
+        animation: scroll 30s linear infinite;
+      }
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .recruiter-logo {
+        height: 40px;
+        filter: grayscale(1);
+        opacity: 0.5;
+        transition: all 0.3s;
+      }
+      .recruiter-logo:hover {
+        filter: grayscale(0);
+        opacity: 1;
+      }
+
+      /* --- GALLERY --- */
+      .gallery-filter {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 250px;
+      }
+      .gallery-item {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+      .gallery-item.tall {
+        grid-row: span 2;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      /* --- NEWS & EVENTS --- */
+      .news-row {
+        grid-template-columns: 1.5fr 1fr;
+      }
+      .event-list {
+        list-style: none;
+      }
+      .event-item {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.3s;
+        cursor: pointer;
+      }
+      .event-item:hover {
+        background: var(--border);
+      }
+      .event-date {
+        min-width: 60px;
+        height: 60px;
+        background: var(--secondary);
+        color: white;
+        border-radius: var(--radius-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .event-date span {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+
+      /* --- FAQ --- */
+      .faq-accordion {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--border);
+      }
+      .faq-trigger {
+        width: 100%;
+        padding: 25px 0;
+        background: transparent;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-main);
+        text-align: left;
+      }
+      .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s var(--ease-out-expo);
+        color: var(--text-muted);
+        padding-bottom: 0;
+      }
+      .faq-item.active .faq-content {
+        max-height: 200px;
+        padding-bottom: 25px;
+      }
+      .faq-icon {
+        transition: transform 0.4s;
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      /* --- CONTACT & FOOTER --- */
+      .contact-grid {
+        grid-template-columns: 1fr 1.5fr;
+        gap: 80px;
+      }
+      .contact-info-card {
+        padding: 40px;
+        border-radius: var(--radius-md);
+      }
+      .form-group {
+        margin-bottom: 24px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+      }
+      .form-control {
+        width: 100%;
+        padding: 16px;
+        background: var(--bg-body);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-family: inherit;
+        transition: border-color 0.3s;
+        color: var(--text-main);
+      }
+      .form-control:focus {
+        border-color: var(--secondary);
+      }
+
+      footer {
+        background: var(--primary);
+        color: var(--bg-body);
+        padding: 100px 0 40px;
+      }
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 60px;
+        margin-bottom: 80px;
+      }
+      .footer-link-list {
+        list-style: none;
+        margin-top: 20px;
+      }
+      .footer-link-list li {
+        margin-bottom: 12px;
+      }
+      .footer-link-list a {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+        transition: color 0.3s;
+      }
+      .footer-link-list a:hover {
+        color: white;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 40px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        opacity: 0.5;
+      }
+
+      /* --- MOBILE RESPONSIVE --- */
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .message-card,
+        .news-row,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .mega-menu {
+          width: 90vw;
+        }
+        .faculty-grid,
+        .course-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .ql-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .admission-stepper {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-menu,
+        .nav-actions .btn-primary {
+          display: none;
+        }
+        .container {
+          padding: 0 24px;
+        }
+        .faculty-grid,
+        .course-grid,
+        .ql-grid,
+        .admission-stepper,
+        .gallery-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat-item h4 {
+          font-size: 1.5rem;
+        }
+      }
+
+      /* --- MODAL --- */
+      #modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 2000;
+        display: none;
+        place-items: center;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      #modal.active {
+        display: grid;
+        opacity: 1;
+      }
+      .modal-content {
+        background: var(--bg-card);
+        width: 90%;
+        max-width: 600px;
+        padding: 50px;
+        border-radius: var(--radius-md);
+        position: relative;
+      }
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        cursor: pointer;
+        font-size: 1.5rem;
+      }
+
+      /* --- SEARCH OVERLAY --- */
+      #search-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-body);
+        z-index: 3000;
+        display: none;
+        padding: 100px 40px;
+      }
+      .search-input {
+        width: 100%;
+        font-size: 4rem;
+        font-family: "Instrument Serif", serif;
+        border: none;
+        background: transparent;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 20px;
+      }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        background: var(--primary);
+        color: white;
+        padding: 16px 32px;
+        border-radius: var(--radius-sm);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.4s;
+        z-index: 9999;
+      }
+      #toast.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    code Code
+    <!-- Loading Screen -->
+    <div id="loader">
+      <div class="loader-content">
+        <div class="loader-text">AETHELGARD</div>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement">
+      ADMISSIONS OPEN 2026: EXPLORE GLOBAL SCHOLARSHIPS AND VIRTUAL TOURS
+      <a
+        href="#admissions"
+        style="
+          text-decoration: underline;
+          margin-left: 10px;
+          color: var(--secondary);
+        "
+        >LEARN MORE</a
+      >
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+          <span>AETHELGARD</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#about" class="nav-link">Institute</a>
+            <div class="mega-menu">
+              <div>
+                <h4 class="mega-title">About Us</h4>
+                <ul class="mega-list">
+                  <li><a href="#about">The Aethelgard Story</a></li>
+                  <li><a href="#vision">Vision & Mission</a></li>
+                  <li><a href="#administration">Administration</a></li>
+                  <li><a href="#leadership">Leadership Messages</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mega-title">Resources</h4>
+                <ul class="mega-list">
+                  <li><a href="#library">The Great Library</a></li>
+                  <li><a href="#campus">Campus Facilities</a></li>
+                  <li><a href="#hostel">Residential Life</a></li>
+                  <li><a href="#sports">Sports & Wellness</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mega-title">Community</h4>
+                <ul class="mega-list">
+                  <li><a href="#alumni">Alumni Global Network</a></li>
+                  <li><a href="#clubs">Student Societies</a></li>
+                  <li><a href="#nss">NSS & NCC</a></li>
+                  <li><a href="#events">Upcoming Events</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#departments" class="nav-link">Academics</a>
+            <div class="mega-menu">
+              <div>
+                <h4 class="mega-title">Departments</h4>
+                <ul class="mega-list">
+                  <li><a href="#departments">School of Engineering</a></li>
+                  <li><a href="#departments">School of Fine Arts</a></li>
+                  <li><a href="#departments">Center for Ethics</a></li>
+                  <li><a href="#departments">Biological Sciences</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mega-title">Programs</h4>
+                <ul class="mega-list">
+                  <li><a href="#courses">Undergraduate Studies</a></li>
+                  <li><a href="#courses">Postgraduate Excellence</a></li>
+                  <li><a href="#courses">Ph.D. & Research</a></li>
+                  <li><a href="#courses">Executive Education</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="mega-title">Academic Life</h4>
+                <ul class="mega-list">
+                  <li><a href="#research">Research Centers</a></li>
+                  <li><a href="#innovation">Innovation Cell</a></li>
+                  <li><a href="#faculty">Meet the Faculty</a></li>
+                  <li><a href="#downloads">Resources & Downloads</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#admissions" class="nav-link">Admissions</a>
+          </li>
+          <li class="nav-item">
+            <a href="#placements" class="nav-link">Placements</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="btn-icon" id="search-btn">
+            <i class="fas fa-search"></i>
+          </button>
+          <button class="btn-icon" id="theme-btn">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="#admissions" class="btn btn-primary">Enroll Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay">
+      <div class="container">
+        <button
+          class="close-modal"
+          id="close-search"
+          style="color: var(--primary); top: 40px"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search the Institute..."
+          autofocus
+        />
+        <div class="grid grid-3" style="margin-top: 60px">
+          <div>
+            <h4 class="text-caps">Popular Links</h4>
+            <ul class="mega-list">
+              <li><a href="#">Academic Calendar 2026</a></li>
+              <li><a href="#">Financial Aid Portal</a></li>
+              <li><a href="#">Research Journal Access</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="hero-badge">
+            <i class="fas fa-sparkles"></i> World-Ranked Institution 2026
+          </div>
+          <h1 class="text-display serif">
+            Architecting the
+            <span style="font-style: italic; color: var(--secondary)"
+              >Post-Digital</span
+            >
+            Vanguard.
+          </h1>
+          <p
+            style="
+              font-size: 1.2rem;
+              margin: 30px 0 40px;
+              color: var(--text-muted);
+            "
+          >
+            Welcome to Aethelgard. A sanctuary for intellectual rigor, creative
+            boundary-pushing, and the pursuit of mastery in an ever-evolving
+            world.
+          </p>
+          <div class="flex" style="gap: 20px">
+            <button class="btn btn-primary" onclick="openModal('Apply Now')">
+              Begin Application <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-outline">Watch Institute Film</button>
+          </div>
+        </div>
+        <div class="reveal" style="position: relative">
+          <div class="hero-slider">
+            <div class="slide active">
+              <img
+                src="https://images.unsplash.com/photo-1541339907198-e08756defe93?auto=format&fit=crop&w=1200&q=80"
+                alt="University Campus"
+              />
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="slide">
+              <img
+                src="https://images.unsplash.com/photo-1523050853063-bd80e292472d?auto=format&fit=crop&w=1200&q=80"
+                alt="Modern Library"
+              />
+              <div class="slide-overlay"></div>
+            </div>
+          </div>
+          <div class="floating-stats reveal">
+            <div class="stat-item">
+              <h4 data-count="98">0</h4>
+              <p>Placement %</p>
+            </div>
+            <div class="stat-item">
+              <h4 data-count="120">0</h4>
+              <p>Global Ranks</p>
+            </div>
+            <div class="stat-item">
+              <h4 data-count="45">0</h4>
+              <p>Research Hubs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links Bar -->
+    <div class="quick-links reveal">
+      <div class="container">
+        <div class="grid ql-grid">
+          <a href="#courses" class="ql-item">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Programs</h3>
+            <p>Over 150 specialized disciplines.</p>
+          </a>
+          <a href="#faculty" class="ql-item">
+            <i class="fas fa-microscope"></i>
+            <h3>Research</h3>
+            <p>Frontier labs for groundbreaking discoveries.</p>
+          </a>
+          <a href="#admissions" class="ql-item">
+            <i class="fas fa-id-card"></i>
+            <h3>Admission</h3>
+            <p>Simplified 4-step digital process.</p>
+          </a>
+          <a href="#campus" class="ql-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Visit Us</h3>
+            <p>Schedule a 360° virtual or campus tour.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="grid grid-2" style="align-items: center; gap: 80px">
+          <div class="reveal">
+            <span class="text-caps">The Aethelgard Legacy</span>
+            <h2 class="text-h2">
+              A Centennial of
+              <span style="font-style: italic">Human Excellence.</span>
+            </h2>
+            <p style="margin-top: 30px">
+              Founded in 1924, Aethelgard has grown from a local conservatory to
+              a global powerhouse of research and artistry. Our philosophy is
+              simple: we do not just teach students; we nurture the next
+              generation of architects of civilization.
+            </p>
+            <div class="grid grid-2" style="margin-top: 40px; gap: 20px">
+              <div
+                class="glass"
+                style="padding: 25px; border-radius: var(--radius-md)"
+              >
+                <i
+                  class="fas fa-eye"
+                  style="color: var(--secondary); margin-bottom: 15px"
+                ></i>
+                <h4>Our Vision</h4>
+                <p style="font-size: 0.8rem; margin-top: 10px">
+                  To be the global benchmark for interdisciplinary research and
+                  creative innovation.
+                </p>
+              </div>
+              <div
+                class="glass"
+                style="padding: 25px; border-radius: var(--radius-md)"
+              >
+                <i
+                  class="fas fa-bullseye"
+                  style="color: var(--secondary); margin-bottom: 15px"
+                ></i>
+                <h4>Our Mission</h4>
+                <p style="font-size: 0.8rem; margin-top: 10px">
+                  Empowering minds through rigorous academics and ethical
+                  technological application.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <div
+              style="
+                position: relative;
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                height: 600px;
+              "
+            >
+              <img
+                src="https://images.unsplash.com/photo-1525921429624-479b6a29d84c?auto=format&fit=crop&w=800&q=80"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+              <div
+                style="
+                  position: absolute;
+                  inset: 0;
+                  background: linear-gradient(
+                    to right,
+                    rgba(10, 10, 11, 0.4),
+                    transparent
+                  );
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Messages -->
+    <section id="leadership" class="section" style="background: var(--bg-card)">
+      <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 80px">
+          <span class="text-caps">Leadership Perspective</span>
+          <h2 class="text-h2">Voices of Authority</h2>
+        </div>
+
+        <div class="message-card reveal">
+          <div class="message-img">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+              alt="Chairman"
+            />
+          </div>
+          <div>
+            <div class="message-quote">
+              "The future is not a destination we reach, but a masterpiece we
+              build. At Aethelgard, we provide the tools to ensure that
+              masterpiece is enduring."
+            </div>
+            <div style="margin-top: 30px">
+              <h4 class="text-h3">Dr. Alistair Thorne</h4>
+              <p class="text-caps" style="font-size: 0.65rem">
+                Chairman & Chief Architect of Curriculum
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-grid grid">
+          <div class="admin-card reveal">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+              class="admin-avatar"
+            />
+            <h4>Prof. Sarah Sterling</h4>
+            <p class="text-muted">Principal & Provost</p>
+          </div>
+          <div class="admin-card reveal" style="transition-delay: 0.2s">
+            <img
+              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80"
+              class="admin-avatar"
+            />
+            <h4>Dr. Julian Vane</h4>
+            <p class="text-muted">Dean of Research</p>
+          </div>
+          <div class="admin-card reveal" style="transition-delay: 0.4s">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80"
+              class="admin-avatar"
+            />
+            <h4>Elena Rossi</h4>
+            <p class="text-muted">Head of Global Admissions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics: Departments & Courses -->
+    <section id="departments" class="section">
+      <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 60px">
+          <span class="text-caps">Academic Excellence</span>
+          <h2 class="text-h2">Disciplines of Distinction</h2>
+        </div>
+
+        <div class="dept-tabs reveal">
+          <button class="tab-btn active" data-filter="all">All Programs</button>
+          <button class="tab-btn" data-filter="engineering">Engineering</button>
+          <button class="tab-btn" data-filter="arts">Fine Arts</button>
+          <button class="tab-btn" data-filter="humanities">Humanities</button>
+          <button class="tab-btn" data-filter="science">Sciences</button>
+        </div>
+
+        <div class="grid course-grid reveal" id="course-container">
+          <!-- Course 1 -->
+          <div class="course-card" data-category="engineering">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+              />
+              <span class="course-tag">Top Rated</span>
+            </div>
+            <div class="course-content">
+              <h4 class="text-h3" style="font-size: 1.5rem">
+                B.Tech in Neural Computing
+              </h4>
+              <p
+                class="text-muted"
+                style="font-size: 0.85rem; margin-top: 10px"
+              >
+                Exploring the bridge between biological neural networks and AI.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 4 Years</span>
+                <span><i class="far fa-user"></i> 60 Seats</span>
+              </div>
+            </div>
+          </div>
+          <!-- Course 2 -->
+          <div class="course-card" data-category="arts">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1560421683-6856ea585c75?auto=format&fit=crop&w=600&q=80"
+              />
+              <span class="course-tag">New</span>
+            </div>
+            <div class="course-content">
+              <h4 class="text-h3" style="font-size: 1.5rem">
+                M.A. Generative Aesthetics
+              </h4>
+              <p
+                class="text-muted"
+                style="font-size: 0.85rem; margin-top: 10px"
+              >
+                Mastering the art of human-AI collaborative creation.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 2 Years</span>
+                <span><i class="far fa-user"></i> 25 Seats</span>
+              </div>
+            </div>
+          </div>
+          <!-- Course 3 -->
+          <div class="course-card" data-category="humanities">
+            <div class="course-img">
+              <img
+                src="https://images.unsplash.com/photo-1518186239751-c715f82282a3?auto=format&fit=crop&w=600&q=80"
+              />
+            </div>
+            <div class="course-content">
+              <h4 class="text-h3" style="font-size: 1.5rem">
+                B.A. Post-Digital Ethics
+              </h4>
+              <p
+                class="text-muted"
+                style="font-size: 0.85rem; margin-top: 10px"
+              >
+                Defining moral frameworks for a connected civilization.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 3 Years</span>
+                <span><i class="far fa-user"></i> 40 Seats</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission Process & Fees -->
+    <section id="admissions" class="section" style="background: var(--bg-card)">
+      <div class="container">
+        <div class="grid grid-2" style="gap: 80px">
+          <div class="reveal">
+            <span class="text-caps">Join the Vanguard</span>
+            <h2 class="text-h2">
+              Seamless <span style="font-style: italic">Admissions.</span>
+            </h2>
+            <p style="margin-top: 20px">
+              Our selection process is designed to identify passion, curiosity,
+              and potential. We value diversity of thought above all.
+            </p>
+
+            <div class="admission-stepper">
+              <div class="step-card reveal">
+                <div class="step-num">01</div>
+                <h4>Inquiry</h4>
+                <p class="text-muted" style="font-size: 0.75rem">
+                  Digital portfolio submission.
+                </p>
+              </div>
+              <div class="step-card reveal">
+                <div class="step-num">02</div>
+                <h4>Aptitude</h4>
+                <p class="text-muted" style="font-size: 0.75rem">
+                  Logical & creative audit.
+                </p>
+              </div>
+              <div class="step-card reveal">
+                <div class="step-num">03</div>
+                <h4>Symposium</h4>
+                <p class="text-muted" style="font-size: 0.75rem">
+                  Peer & faculty interaction.
+                </p>
+              </div>
+              <div class="step-card reveal">
+                <div class="step-num">04</div>
+                <h4>Onboarding</h4>
+                <p class="text-muted" style="font-size: 0.75rem">
+                  Masterclass initiation.
+                </p>
+              </div>
+            </div>
+
+            <div style="margin-top: 60px">
+              <h3 class="serif">Scholarship Programs</h3>
+              <p class="text-muted" style="margin-top: 10px">
+                We believe finance should never be a barrier to genius. We offer
+                100% tuition coverage for the top 5% of applicants.
+              </p>
+              <button class="btn btn-outline" style="margin-top: 20px">
+                Download Fee Structure
+              </button>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3 class="serif">Typical Annual Fee Overview</h3>
+            <table class="fee-table">
+              <thead>
+                <tr>
+                  <th>Program Level</th>
+                  <th>Tuition Fee (Est.)</th>
+                  <th>Amenities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Undergraduate</td>
+                  <td>$42,000 / Year</td>
+                  <td>Included</td>
+                </tr>
+                <tr>
+                  <td>Postgraduate</td>
+                  <td>$38,500 / Year</td>
+                  <td>Included</td>
+                </tr>
+                <tr>
+                  <td>Ph.D. / Research</td>
+                  <td>Fully Funded</td>
+                  <td>Stipend Included</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recruiter Marquee -->
+    <div id="placements" class="marquee">
+      <div class="marquee-track">
+        <div class="recruiter-logo flex">STRIPE</div>
+        <div class="recruiter-logo flex">APPLE</div>
+        <div class="recruiter-logo flex">GOOGLE</div>
+        <div class="recruiter-logo flex">LINEAR</div>
+        <div class="recruiter-logo flex">VERCEL</div>
+        <div class="recruiter-logo flex">NOTION</div>
+        <div class="recruiter-logo flex">NASA</div>
+        <div class="recruiter-logo flex">TESLA</div>
+        <!-- Duplicate for infinite effect -->
+        <div class="recruiter-logo flex">STRIPE</div>
+        <div class="recruiter-logo flex">APPLE</div>
+        <div class="recruiter-logo flex">GOOGLE</div>
+        <div class="recruiter-logo flex">LINEAR</div>
+        <div class="recruiter-logo flex">VERCEL</div>
+        <div class="recruiter-logo flex">NOTION</div>
+        <div class="recruiter-logo flex">NASA</div>
+        <div class="recruiter-logo flex">TESLA</div>
+      </div>
+    </div>
+
+    <!-- Gallery with Filtering -->
+    <section id="campus" class="section">
+      <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 50px">
+          <span class="text-caps">Campus Life</span>
+          <h2 class="text-h2">
+            A Sanctuary of <span style="font-style: italic">Inspiration.</span>
+          </h2>
+        </div>
+
+        <div class="gallery-filter reveal">
+          <button class="tab-btn active" data-filter="all">Everything</button>
+          <button class="tab-btn" data-filter="labs">Innovation Labs</button>
+          <button class="tab-btn" data-filter="library">Library</button>
+          <button class="tab-btn" data-filter="events">Life & Events</button>
+        </div>
+
+        <div class="grid gallery-grid reveal" id="gallery-container">
+          <div class="gallery-item wide" data-category="library">
+            <img
+              src="https://images.unsplash.com/photo-1498243639359-2839556a312a?auto=format&fit=crop&w=800&q=80"
+            />
+          </div>
+          <div class="gallery-item tall" data-category="labs">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+            />
+          </div>
+          <div class="gallery-item" data-category="events">
+            <img
+              src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=80"
+            />
+          </div>
+          <div class="gallery-item" data-category="labs">
+            <img
+              src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Events -->
+    <section id="events" class="section" style="background: var(--bg-card)">
+      <div class="container">
+        <div class="grid news-row">
+          <div class="reveal">
+            <span class="text-caps">Current Affairs</span>
+            <h2 class="text-h2">News & Updates</h2>
+
+            <div style="margin-top: 40px; display: grid; gap: 30px">
+              <div class="flex" style="gap: 30px; align-items: flex-start">
+                <img
+                  src="https://images.unsplash.com/photo-1544650030-3c519f3ca308?auto=format&fit=crop&w=300&q=80"
+                  style="width: 150px; border-radius: 8px"
+                />
+                <div>
+                  <h4 class="text-h3" style="font-size: 1.2rem">
+                    Aethelgard Researchers Unveil New Carbon Capture Synthetic
+                    Cell
+                  </h4>
+                  <p
+                    class="text-muted"
+                    style="font-size: 0.8rem; margin-top: 10px"
+                  >
+                    A breakthrough study in the Faculty of Bio-Science could
+                    redefine climate restoration efforts...
+                  </p>
+                  <a
+                    href="#"
+                    style="
+                      color: var(--secondary);
+                      font-size: 0.8rem;
+                      font-weight: 700;
+                      margin-top: 10px;
+                      display: inline-block;
+                    "
+                    >Read More <i class="fas fa-external-link-alt"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <span class="text-caps">Academic Calendar</span>
+            <h2 class="text-h2">Events</h2>
+
+            <ul class="event-list" style="margin-top: 40px">
+              <li class="event-item">
+                <div class="event-date">24<span>MAY</span></div>
+                <div>
+                  <h4>Spring Research Symposium</h4>
+                  <p class="text-muted" style="font-size: 0.75rem">
+                    Global keynote from Prof. Sarah Sterling.
+                  </p>
+                </div>
+              </li>
+              <li class="event-item">
+                <div class="event-date">12<span>JUN</span></div>
+                <div>
+                  <h4>Annual Convocation 2026</h4>
+                  <p class="text-muted" style="font-size: 0.75rem">
+                    Celebrating the class of architects.
+                  </p>
+                </div>
+              </li>
+              <li class="event-item">
+                <div class="event-date">05<span>JUL</span></div>
+                <div>
+                  <h4>Innovation Cell: Battle of Bots</h4>
+                  <p class="text-muted" style="font-size: 0.75rem">
+                    A high-stakes engineering challenge.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 60px">
+          <span class="text-caps">Assistance</span>
+          <h2 class="text-h2">Frequently Asked Inquiries</h2>
+        </div>
+
+        <div class="faq-accordion reveal">
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span
+                >How does Aethelgard compare to Ivy League institutions?</span
+              >
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div class="faq-content">
+              Aethelgard operates on a "Post-Ivy" model, blending the academic
+              rigor of traditional top-tier universities with the agility and
+              technological integration of advanced tech companies.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>Are student residential pods fully automated?</span>
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div class="faq-content">
+              Yes, our residencies feature IoT-integrated environments that
+              optimize for circadian rhythms, focus, and wellness.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>What is the eligibility for the Merit Scholarship?</span>
+              <i class="fas fa-plus faq-icon"></i>
+            </button>
+            <div class="faq-content">
+              Applicants with a top 1% score in our AITA Global Aptitude Audit
+              are automatically considered for the Platinum Fellowship.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container grid contact-grid">
+        <div class="reveal">
+          <span class="text-caps">Direct Access</span>
+          <h2 class="text-h2">
+            Reach the <span style="font-style: italic">Nexus.</span>
+          </h2>
+          <div style="margin-top: 40px; display: grid; gap: 30px">
+            <div class="flex" style="gap: 20px">
+              <div class="btn-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <p style="font-weight: 700">Main Campus</p>
+                <p class="text-muted">
+                  88 Vanguard Blvd, Aethelgard Heights, NY 10012
+                </p>
+              </div>
+            </div>
+            <div class="flex" style="gap: 20px">
+              <div class="btn-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <p style="font-weight: 700">Admissions Registry</p>
+                <p class="text-muted">nexus@aethelgard.edu</p>
+              </div>
+            </div>
+            <div class="flex" style="gap: 20px">
+              <div class="btn-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <p style="font-weight: 700">24/7 Helpline</p>
+                <p class="text-muted">+1 (800) AITA-EDU</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="glass contact-info-card reveal">
+          <form id="contact-form">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Architect Name"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="nexus@domain.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Department of Interest</label>
+              <select class="form-control">
+                <option>Neural Computing</option>
+                <option>Generative Aesthetics</option>
+                <option>Bio-Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea
+                class="form-control"
+                rows="5"
+                placeholder="How can we help define your future?"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Submit Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="grid footer-grid">
+          <div>
+            <a href="#" class="logo" style="color: white; margin-bottom: 30px">
+              <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+              <span>AETHELGARD</span>
+            </a>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.9rem">
+              The Aethelgard Institute is an independent education provider,
+              committed to the pursuit of excellence in research, artistry, and
+              ethical technological development.
+            </p>
+            <div class="flex" style="gap: 15px; margin-top: 30px">
+              <a
+                href="#"
+                class="btn-icon"
+                style="color: white; border-color: rgba(255, 255, 255, 0.1)"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a
+                href="#"
+                class="btn-icon"
+                style="color: white; border-color: rgba(255, 255, 255, 0.1)"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                class="btn-icon"
+                style="color: white; border-color: rgba(255, 255, 255, 0.1)"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="serif" style="font-size: 1.5rem">Explore</h4>
+            <ul class="footer-link-list">
+              <li><a href="#about">The Institute</a></li>
+              <li><a href="#departments">Academics</a></li>
+              <li><a href="#research">Research Centers</a></li>
+              <li><a href="#campus">Campus Life</a></li>
+              <li><a href="#alumni">Global Alumni</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="serif" style="font-size: 1.5rem">Support</h4>
+            <ul class="footer-link-list">
+              <li><a href="#admissions">Financial Aid</a></li>
+              <li><a href="#contact">Student Support</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Academic Calendar</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="serif" style="font-size: 1.5rem">The Journal</h4>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.8rem;
+                margin: 20px 0;
+              "
+            >
+              Receive our weekly digest on innovation and intellectual
+              leadership.
+            </p>
+            <div style="display: flex; gap: 10px">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email"
+                style="
+                  background: rgba(255, 255, 255, 0.05);
+                  border-color: rgba(255, 255, 255, 0.1);
+                  color: white;
+                "
+              />
+              <button class="btn btn-primary" style="padding: 10px 20px">
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="year"></span> Aethelgard Institute of Technology &
+            Arts. All rights reserved.
+          </p>
+          <p>
+            Designed with
+            <i class="fas fa-heart" style="color: var(--accent)"></i> in the
+            Nexus Design Lab.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast & Modals -->
+    <div id="toast">Your message has been received!</div>
+
+    <div id="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="close-modal"
+          ><i class="fas fa-times"></i
+        ></span>
+        <h2 class="serif" id="modal-title">Apply Now</h2>
+        <p class="text-muted" style="margin-top: 15px">
+          Enter your email to receive the digital prospectus and application
+          link for 2026.
+        </p>
+        <div style="margin-top: 30px">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="your@email.com"
+          />
+          <button
+            class="btn btn-primary"
+            style="width: 100%; margin-top: 20px"
+            onclick="
+              closeModal();
+              showToast('Link Sent!');
+            "
+          >
+            Send Link
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button
+      id="back-to-top"
+      class="btn-icon"
+      style="
+        position: fixed;
+        bottom: 40px;
+        left: 40px;
+        display: none;
+        background: var(--primary);
+        color: white;
+        border: none;
+        z-index: 1001;
+      "
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+      /* --- 1. LOADER --- */
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        const loaderText = document.querySelector(".loader-text");
+        const progress = document.querySelector(".loader-progress");
+
+        // Simulate progress
+        let p = 0;
+        const int = setInterval(() => {
+          p += 2;
+          progress.style.width = p + "%";
+          if (p >= 100) {
+            clearInterval(int);
+            loaderText.style.transform = "translateY(0)";
+            setTimeout(() => {
+              loader.style.transform = "translateY(-100%)";
+            }, 800);
+          }
+        }, 20);
+      });
+
+      /* --- 2. CUSTOM CURSOR --- */
+      const cursor = document.getElementById("cursor");
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      /* --- 3. THEME SWITCHER --- */
+      const themeBtn = document.getElementById("theme-btn");
+      const themeIcon = themeBtn.querySelector("i");
+
+      themeBtn.addEventListener("click", () => {
+        const currentTheme =
+          document.documentElement.getAttribute("data-theme");
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        themeIcon.className =
+          newTheme === "light" ? "fas fa-moon" : "fas fa-sun";
+        localStorage.setItem("aita-theme", newTheme);
+      });
+
+      // Persist Theme
+      const savedTheme = localStorage.getItem("aita-theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        themeIcon.className =
+          savedTheme === "light" ? "fas fa-moon" : "fas fa-sun";
+      }
+
+      /* --- 4. SCROLL REVEAL --- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
+
+      /* --- 5. STICKY NAV & BACK TO TOP --- */
+      const nav = document.getElementById("navbar");
+      const backToTop = document.getElementById("back-to-top");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+          nav.classList.add("scrolled");
+          backToTop.style.display = "grid";
+        } else {
+          nav.classList.remove("scrolled");
+          backToTop.style.display = "none";
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* --- 6. HERO SLIDER --- */
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      setInterval(() => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }, 5000);
+
+      /* --- 7. COUNTER ANIMATION --- */
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const target = +entry.target.getAttribute("data-count");
+              let current = 0;
+              const duration = 2000;
+              const step = target / (duration / 16);
+
+              const update = () => {
+                current += step;
+                if (current < target) {
+                  entry.target.innerText =
+                    Math.floor(current) +
+                    (entry.target.getAttribute("data-count") == 98 ? "%" : "+");
+                  requestAnimationFrame(update);
+                } else {
+                  entry.target.innerText =
+                    target +
+                    (entry.target.getAttribute("data-count") == 98 ? "%" : "+");
+                }
+              };
+              update();
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 1 },
+      );
+
+      document
+        .querySelectorAll("[data-count]")
+        .forEach((el) => counterObserver.observe(el));
+
+      /* --- 8. FILTERS (Courses & Gallery) --- */
+      function initFilter(containerId, filterBtnSelector, itemSelector) {
+        const btns = document.querySelectorAll(filterBtnSelector);
+        const items = document.querySelectorAll(itemSelector);
+
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            btns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const filter = btn.getAttribute("data-filter");
+
+            items.forEach((item) => {
+              if (
+                filter === "all" ||
+                item.getAttribute("data-category") === filter
+              ) {
+                item.style.display = "block";
+                setTimeout(() => (item.style.opacity = "1"), 10);
+              } else {
+                item.style.opacity = "0";
+                setTimeout(() => (item.style.display = "none"), 400);
+              }
+            });
+          });
+        });
+      }
+
+      initFilter("course-container", ".dept-tabs .tab-btn", ".course-card");
+      initFilter(
+        "gallery-container",
+        ".gallery-filter .tab-btn",
+        ".gallery-item",
+      );
+
+      /* --- 9. FAQ ACCORDION --- */
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.parentElement;
+          item.classList.toggle("active");
+        });
+      });
+
+      /* --- 10. MODAL & TOAST --- */
+      const modal = document.getElementById("modal");
+      function openModal(title) {
+        document.getElementById("modal-title").innerText = title;
+        modal.classList.add("active");
+      }
+      function closeModal() {
+        modal.classList.remove("active");
+      }
+      document
+        .getElementById("close-modal")
+        .addEventListener("click", closeModal);
+      window.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.innerText = msg;
+        toast.classList.add("active");
+        setTimeout(() => toast.classList.remove("active"), 3000);
+      }
+
+      /* --- 11. SEARCH OVERLAY --- */
+      const searchBtn = document.getElementById("search-btn");
+      const searchOverlay = document.getElementById("search-overlay");
+      const closeSearch = document.getElementById("close-search");
+
+      searchBtn.addEventListener("click", () => {
+        searchOverlay.style.display = "block";
+      });
+      closeSearch.addEventListener("click", () => {
+        searchOverlay.style.display = "none";
+      });
+
+      /* --- 12. RIPPLE EFFECT --- */
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          let x = e.clientX - e.target.offsetLeft;
+          let y = e.clientY - e.target.offsetTop;
+          let ripple = document.createElement("span");
+          ripple.className = "ripple";
+          ripple.style.left = x + "px";
+          ripple.style.top = y + "px";
+          this.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 600);
+        });
+      });
+
+      /* --- 13. DYNAMIC YEAR --- */
+      document.getElementById("year").innerText = new Date().getFullYear();
+
+      /* --- 14. FORM HANDLING --- */
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          showToast("Application Logged Successfully!");
+          e.target.reset();
+        });
+    </script>
+  </body>
+</html>
